@@ -1,0 +1,519 @@
+/* ==========================================================================
+   layout.css : structure générale, menu latéral, carte profil
+
+   Deux modes (le même seuil est utilisé dans scripts/navigation.js) :
+   - Ordinateur  (>= 1024px de large ET >= 500px de haut) :
+       colonne gauche FIXE (menu + profil), seule la colonne droite défile.
+   - Mobile / tablette (en dessous) :
+       tout s'empile, la page défile normalement, le menu devient une barre
+       fixée en bas de l'écran.
+   ========================================================================== */
+
+/* ---------- Colonne gauche : conteneur ---------- */
+.main-container {
+  max-width: 1320px;
+  width: 90%;
+  margin: 0 auto;
+  padding-block: 50px;
+  display: grid;
+  grid-template-columns: 425px minmax(0, 1fr);
+  gap: 10px;
+  align-items: flex-start;
+}
+
+.menu-profile {
+  display: grid;
+  grid-template-columns: 65px minmax(0, 1fr);
+  gap: 10px;
+}
+
+/* ---------- Menu ---------- */
+header {
+  position: relative;
+  z-index: 2;
+}
+
+header nav {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+}
+
+header ul {
+  background-image: linear-gradient(
+    120deg,
+    var(--gradient-start),
+    var(--gradient-end)
+  );
+  padding: 10px 5px;
+  border-radius: 30px;
+  display: grid;
+  gap: 10px;
+  justify-content: center;
+}
+
+header ul li a {
+  width: 50px;
+  height: 50px;
+  border-radius: 50%;
+  font-size: 1.03rem;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  color: var(--text-color);
+  background-color: var(--bg-color);
+  position: relative;
+  transition:
+    color 0.2s ease,
+    background-color 0.2s ease;
+}
+
+/* Info-bulle (nom de la section) */
+header ul li a::after {
+  content: attr(data-label);
+  position: absolute;
+  top: 50%;
+  left: 120%;
+  transform: translateY(-50%);
+  white-space: nowrap;
+  background-color: var(--main-color);
+  color: var(--on-main);
+  padding: 5px 10px;
+  border-radius: 5px;
+  font-size: 14px;
+  font-weight: 500;
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  transition:
+    opacity 0.3s ease,
+    visibility 0.3s ease;
+}
+
+header ul li a::before {
+  content: "";
+  position: absolute;
+  top: 50%;
+  left: 110%;
+  transform: translateY(-50%);
+  width: 0;
+  height: 0;
+  border-style: solid;
+  border-width: 5px 5px 5px 0;
+  border-color: transparent var(--main-color) transparent transparent;
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  transition:
+    opacity 0.3s ease,
+    visibility 0.3s ease;
+}
+
+header nav ul li a:hover::before,
+header nav ul li a:hover::after,
+header nav ul li a:focus-visible::before,
+header nav ul li a:focus-visible::after {
+  opacity: 1;
+  visibility: visible;
+}
+
+.dark-light-btn {
+  width: 65px;
+  height: 65px;
+  border-radius: 50%;
+  font-size: 1.1rem;
+  margin-bottom: 10px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  color: var(--text-color);
+  border: none;
+  outline: none;
+  cursor: pointer;
+  transition: color 0.3s ease;
+}
+
+.dark-light-btn:focus-visible {
+  outline: 2px solid var(--main-color);
+  outline-offset: 3px;
+}
+
+.dark-light-btn:hover,
+header ul li a:hover {
+  color: var(--accent-text);
+}
+
+/* ----- Lien actif : le lien de la section affichée devient vert ----- */
+header ul li a.active,
+header ul li a.active:hover {
+  background-color: var(--main-color);
+  color: var(--on-main);
+}
+
+/* ---------- Carte profil ---------- */
+.profile-container {
+  height: 100%;
+  position: relative;
+  min-width: 0;
+}
+
+.user-profile {
+  display: flex;
+  align-items: center;
+  flex-direction: column;
+  border-radius: 30px 0 30px 30px;
+}
+
+.user-profile-container {
+  display: flex;
+  flex-direction: column;
+  padding: 40px;
+  width: 100%;
+}
+
+.user-profile-img {
+  width: 100%;
+  height: 280px;
+  display: flex;
+  border-radius: 30px 0 30px 30px;
+  background-color: var(--text-color);
+  overflow: hidden;
+}
+
+.user-profile-img img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+}
+
+.user-profile-text {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  margin-top: 50px;
+  text-align: center;
+}
+
+.user-profile-text span {
+  color: var(--accent-text);
+  text-transform: uppercase;
+  letter-spacing: 4px;
+  font-size: 0.9rem;
+}
+
+.user-profile-text h1 {
+  color: var(--text-color);
+  font-size: 2rem;
+  font-weight: 600;
+  margin: 5px 0;
+  line-height: 1.25;
+}
+
+.profile-social-container {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 10px;
+}
+
+.profile-social-container a {
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  border: 1px solid var(--border-color);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  margin-top: 15px;
+  color: var(--text-color);
+  transition:
+    color 0.3s ease,
+    border-color 0.3s ease;
+}
+
+.profile-social-container a:hover,
+.user-profile-btns a:hover {
+  color: var(--accent-text);
+  border-color: var(--main-color);
+}
+
+.user-profile-btns {
+  display: flex;
+  height: 70px;
+  border-top: 1px solid var(--border-color);
+  width: 100%;
+}
+
+.user-profile-btns a {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  color: var(--text-color);
+  letter-spacing: 0.5px;
+  font-weight: 500;
+  width: 100%;
+  transition: color 0.3s ease;
+}
+
+.user-profile-btns a:first-child {
+  border-right: 1px solid var(--border-color);
+}
+
+/* ---------- Colonne droite : conteneur du contenu ---------- */
+.all-content {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  width: 100%;
+  min-width: 0;
+  position: relative;
+}
+
+/* ==========================================================================
+   MODE ORDINATEUR : colonne gauche fixe, colonne droite qui défile seule
+   ========================================================================== */
+@media (min-width: 1024px) and (min-height: 500px) {
+  html,
+  body {
+    height: 100%;
+    overflow: hidden; /* la fenêtre ne défile pas : seul .all-content défile */
+  }
+
+  .main-container {
+    height: 100vh;
+    height: 100dvh;
+    padding-block: clamp(14px, 3vh, 40px);
+    grid-template-columns: clamp(340px, 31vw, 425px) minmax(0, 1fr);
+    align-items: stretch;
+  }
+
+  .menu-profile {
+    height: 100%;
+    min-height: 0;
+    /* Filet de sécurité si l'écran est vraiment bas : la colonne gauche défile discrètement */
+    overflow-y: auto;
+    scrollbar-width: none;
+  }
+
+  .menu-profile::-webkit-scrollbar {
+    display: none;
+  }
+
+  .user-profile {
+    height: 100%;
+  }
+
+  .user-profile-container {
+    flex: 1 1 auto;
+    justify-content: center;
+    gap: clamp(20px, 5vh, 48px);
+  }
+
+  .user-profile-img {
+    height: clamp(200px, 36vh, 380px);
+    flex-shrink: 0;
+  }
+
+  .user-profile-text {
+    margin-top: 0;
+  }
+
+  /* La seule zone qui défile */
+  .all-content {
+    height: 100%;
+    min-height: 0;
+    overflow-x: hidden;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    border-radius: 0 30px 30px 30px;
+    scrollbar-width: thin;
+    scrollbar-color: var(--main-color) transparent;
+  }
+}
+
+/* Écrans de hauteur réduite (petits portables) : on compacte la colonne gauche */
+@media (min-width: 1024px) and (min-height: 500px) and (max-height: 760px) {
+  .dark-light-btn {
+    width: 52px;
+    height: 52px;
+    margin-bottom: 8px;
+  }
+
+  header ul {
+    gap: 6px;
+    padding: 8px 5px;
+  }
+
+  header ul li a {
+    width: 42px;
+    height: 42px;
+  }
+
+  .menu-profile {
+    grid-template-columns: 52px minmax(0, 1fr);
+  }
+
+  .user-profile-container {
+    padding: 24px;
+  }
+
+  .user-profile-text h1 {
+    font-size: 1.6rem;
+  }
+
+  .user-profile-btns {
+    height: 56px;
+  }
+}
+
+/* Écrans larges et ultra-larges : on laisse respirer la mise en page */
+@media (min-width: 1700px) {
+  .main-container {
+    max-width: 1560px;
+  }
+}
+
+@media (min-width: 2200px) {
+  html {
+    font-size: 112.5%;
+  }
+
+  .main-container {
+    max-width: 1880px;
+  }
+}
+
+/* ==========================================================================
+   MODE MOBILE / TABLETTE : tout est empilé, menu en barre fixe en bas
+   ========================================================================== */
+@media (max-width: 1023.98px), (max-height: 499.98px) {
+  .main-container {
+    display: block;
+    width: min(100% - 24px, 900px);
+    /* haut : place pour le bouton thème ; bas : place pour la barre de menu */
+    padding: 68px 0 calc(92px + env(safe-area-inset-bottom));
+  }
+
+  .menu-profile {
+    display: block;
+  }
+
+  .all-content {
+    margin-top: 12px;
+    gap: 12px;
+  }
+
+  /* Barre de navigation fixée en bas, toujours accessible */
+  header {
+    position: fixed;
+    left: 12px;
+    right: 12px;
+    bottom: calc(12px + env(safe-area-inset-bottom));
+    margin-inline: auto;
+    max-width: 560px;
+    z-index: 50;
+  }
+
+  header nav {
+    display: block;
+  }
+
+  header ul {
+    display: flex;
+    gap: 4px;
+    padding: 8px;
+    justify-content: space-between;
+    border-radius: 999px;
+    border: 1px solid var(--border-color);
+    box-shadow: 0 8px 30px var(--shadow-color);
+    overflow-x: auto;
+    scrollbar-width: none;
+  }
+
+  header ul::-webkit-scrollbar {
+    display: none;
+  }
+
+  header ul li {
+    flex: 1 0 36px;
+    max-width: 48px;
+  }
+
+  header ul li a {
+    width: 100%;
+    height: auto;
+    aspect-ratio: 1;
+  }
+
+  /* Pas d'info-bulle sur mobile */
+  header ul li a::before,
+  header ul li a::after {
+    display: none;
+  }
+
+  /* Bouton thème : flottant en haut à droite */
+  .dark-light-btn {
+    position: fixed;
+    top: 12px;
+    right: 12px;
+    width: 44px;
+    height: 44px;
+    margin: 0;
+    z-index: 60;
+    font-size: 1rem;
+    border: 1px solid var(--border-color);
+    box-shadow: 0 4px 16px var(--shadow-color);
+  }
+
+  .profile-container {
+    height: auto;
+  }
+
+  .user-profile {
+    border-radius: 30px;
+  }
+
+  .user-profile-container {
+    padding: 24px;
+  }
+
+  .user-profile-img {
+    height: clamp(220px, 70vw, 320px);
+    border-radius: 24px;
+  }
+
+  .user-profile-text {
+    margin-top: 28px;
+  }
+
+  .user-profile-text h1 {
+    font-size: clamp(1.6rem, 6vw, 2rem);
+  }
+}
+
+/* Tablette : la carte profil passe en disposition horizontale */
+@media (min-width: 640px) and (max-width: 1023.98px), (min-width: 1024px) and (max-height: 499.98px) {
+  .user-profile-container {
+    flex-direction: row;
+    align-items: center;
+    gap: 36px;
+    padding: 32px;
+  }
+
+  .user-profile-img {
+    flex: 0 0 min(260px, 38%);
+    height: 290px;
+  }
+
+  .user-profile-text {
+    margin-top: 0;
+    flex: 1;
+    align-items: flex-start;
+    text-align: left;
+  }
+
+  .profile-social-container {
+    justify-content: flex-start;
+  }
+}

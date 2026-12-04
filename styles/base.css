@@ -1,0 +1,154 @@
+/* ==========================================================================
+   base.css : variables (thèmes sombre / clair), reset, utilitaires globaux
+   ========================================================================== */
+
+/* ----- Thème sombre (par défaut) ----- */
+:root {
+  --main-color: #78cc6d;
+  --secondary-color: #5f85db;
+  --text-color: #f6f4f0;
+  --bg-color: #222222;
+  --border-color: #303030;
+  --gradient-start: rgb(26, 26, 26);
+  --gradient-end: #0c0c0c;
+  --bg-gradient-start: #2d2f31;
+  --bg-gradient-end: #272a2e;
+
+  /* Ajouts pour la lisibilité (identiques à l'ancien rendu en mode sombre) */
+  --accent-text: var(--main-color); /* vert utilisé pour du TEXTE ou des icônes */
+  --on-main: #222222; /* texte posé sur un fond vert (boutons, badges, lien actif) */
+  --error-color: #ff8a8f;
+  --shadow-color: rgba(0, 0, 0, 0.45);
+  --field-border: #707070; /* bordure des champs de formulaire (contraste >= 3:1) */
+
+  color-scheme: dark;
+}
+
+/* ----- Thème clair ----- */
+:root.light-mode {
+  --main-color: #78cc6d;
+  --secondary-color: #5f85db;
+  --text-color: #222222;
+  --bg-color: #ebebeb;
+  --border-color: #e0e0e0;
+  --gradient-start: rgb(255, 255, 255);
+  --gradient-end: #ececec;
+  --bg-gradient-start: rgb(235, 235, 235);
+  --bg-gradient-end: #dbdbdb;
+
+  /* Le vert clair #78cc6d est illisible comme texte sur fond blanc : version plus foncée */
+  --accent-text: #276f1f;
+  --on-main: #1d1d1d;
+  --error-color: #b3261e;
+  --shadow-color: rgba(0, 0, 0, 0.18);
+  --field-border: #767676;
+
+  color-scheme: light;
+}
+
+/* ----- Reset ----- */
+*,
+*::before,
+*::after {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+}
+
+body {
+  font-family: "Poppins", sans-serif;
+  color: var(--text-color);
+  background-image: linear-gradient(
+    120deg,
+    var(--bg-gradient-start),
+    var(--bg-gradient-end)
+  );
+  background-attachment: fixed;
+  min-height: 100vh;
+  line-height: 1.5;
+}
+
+a {
+  text-decoration: none;
+  color: inherit;
+}
+
+ul {
+  list-style: none;
+}
+
+img {
+  max-width: 100%;
+  display: block;
+}
+
+button,
+input,
+textarea {
+  font: inherit;
+  color: inherit;
+}
+
+button {
+  cursor: pointer;
+}
+
+::selection {
+  background-color: var(--main-color);
+  color: var(--on-main);
+}
+
+/* ----- Utilitaires ----- */
+.bg-gradient {
+  background-image: linear-gradient(
+    120deg,
+    var(--gradient-start),
+    var(--gradient-end)
+  );
+}
+
+/* Focus clavier visible partout */
+:focus-visible {
+  outline: 2px solid var(--main-color);
+  outline-offset: 3px;
+}
+
+/* Lien d'évitement (accessibilité clavier / lecteurs d'écran) */
+.skip-link {
+  position: absolute;
+  left: 12px;
+  top: -80px;
+  z-index: 200;
+  padding: 8px 16px;
+  border-radius: 8px;
+  background-color: var(--main-color);
+  color: var(--on-main);
+  font-weight: 500;
+  transition: top 0.2s ease;
+}
+
+.skip-link:focus {
+  top: 12px;
+}
+
+/* Respect du réglage « réduire les animations » du système */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
